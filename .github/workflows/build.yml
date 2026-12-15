@@ -31,6 +31,9 @@ jobs:
           npx tsc -p tsconfig.json --noEmit
           npx tsc -p renderer/tsconfig.json --noEmit
 
+      - name: Tests
+        run: npm test
+
       - name: Build installer
         run: npx nextron build --win --x64 --publish never
 

@@ -28,7 +28,7 @@ import { MediaTile, TimeTile, TaskTile, TodayTile, MEDIA_WIDTH, TIME_WIDTH, TASK
 import { FocusTile, FOCUS_WIDTH } from '../components/widgets/FocusTile'
 import { StatusTile, STATUS_WIDTH, statusShown, type StatusPage } from '../components/widgets/StatusTile'
 import { AiOrbs, providerWidth, visibleLimits } from '../components/widgets/AiOrbs'
-import { AloneContext, TILE, TILE_GAP } from '../components/ui/tile'
+import { AloneContext, FlatContext, TILE, TILE_GAP } from '../components/ui/tile'
 import { MAX_CARDS } from '../lib/glance'
 import { onStoreChange } from '../lib/store'
 import { usePhoto } from '../hooks/usePhoto'
@@ -592,6 +592,7 @@ export default function HomePage() {
                   className="h-full"
                 >
                   {view === 'glance' ? (
+                    <FlatContext.Provider value={true}>
                     <AloneContext.Provider value={widths.length === 1}>
                     <div className={`relative flex h-full items-start ${widths.length === 1 ? 'justify-center' : ''}`} style={{ gap: TILE_GAP }}>
 
@@ -634,6 +635,7 @@ export default function HomePage() {
                       <AiOrbs providers={aiShown} tint={orbTint} />
                     </div>
                     </AloneContext.Provider>
+                    </FlatContext.Provider>
                   ) : view === 'reminder' && ringing ? (
                     <ReminderView
                       reminder={ringing}
