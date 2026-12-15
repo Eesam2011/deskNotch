@@ -1,0 +1,44 @@
+# Builds the Windows installer on GitHub's Windows machines and keeps it as a
+# download on the run's page (Actions → the run → Artifacts). Nothing is
+# published: making a release stays a step you take yourself (see README).
+name: Build Windows installer
+
+on:
+  push:
+    branches: [improvements, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: |
+          npx tsc -p tsconfig.json --noEmit
+          npx tsc -p renderer/tsconfig.json --noEmit
+
+      - name: Build installer
+        run: npx nextron build --win --x64 --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeskNotch-Setup-${{ github.sha }}
+          path: |
+            dist/*.exe
+            dist/latest.yml
+          if-no-files-found: error
+          retention-days: 30
